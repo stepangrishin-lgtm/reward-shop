@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+</head>
+<body>
+    <h2>Вход</h2>
+    <form method="post">
+        Табельный номер: <input type="text" name="tab_number" required><br>
+        Пароль: <input type="password" name="password" required><br>
+        <input type="submit" value="Войти">
+    </form>
+    <a href="{{ url_for('register') }}">Регистрация</a>
+</body>
+</html>

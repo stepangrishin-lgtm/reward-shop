@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Админ-панель</title>
+</head>
+<body>
+    <h2>Админ-панель</h2>
+    <h3>Добавить товар</h3>
+    <form method="post">
+        Название: <input type="text" name="name" required><br>
+        Цена: <input type="number" name="price" required><br>
+        Отдел:
+        <select name="department" required>
+            <option value="00">00 - Общие товары</option>
+            {% for i in range(1, 21) %}
+                <option value="{{ '%02d' % i }}">{{ '%02d' % i }}</option>
+            {% endfor %}
+        </select><br>
+        <input type="submit" value="Добавить">
+    </form>
+
+    <h3>Список товаров</h3>
+    <ul>
+    {% for product in products %}
+        <li>{{ product.name }} — {{ product.price }} баллов (отдел {{ product.department }})
+            <a href="{{ url_for('delete_product', product_id=product.id) }}">[Удалить]</a>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('index') }}">На главную</a>
+</body>
+</html>

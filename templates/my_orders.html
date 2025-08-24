@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Мои заказы</h2>
+<ul>
+{% for order in orders %}
+  <li>Товар ID: {{ order.product_id }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

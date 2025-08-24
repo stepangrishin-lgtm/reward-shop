@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+</head>
+<body>
+    <h2>Регистрация</h2>
+    <form method="post">
+        Табельный номер: <input type="text" name="tab_number" required><br>
+        Пароль: <input type="password" name="password" required><br>
+        Отдел:
+        <select name="department" required>
+            {% for i in range(1, 21) %}
+                <option value="{{ '%02d' % i }}">{{ '%02d' % i }}</option>
+            {% endfor %}
+        </select><br>
+        <input type="submit" value="Зарегистрироваться">
+    </form>
+    <a href="{{ url_for('login') }}">Уже есть аккаунт? Войти</a>
+</body>
+</html>

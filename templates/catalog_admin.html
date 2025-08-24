@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Каталог (админ)</title>
+</head>
+<body>
+    <h2>Общие товары</h2>
+    {% if common_products %}
+        <ul>
+        {% for product in common_products %}
+            <li>{{ product.name }} — {{ product.price }} баллов</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Общих товаров пока нет.</p>
+    {% endif %}
+
+    <h2>Каталоги отделов</h2>
+    {% for dept, products in department_products.items() %}
+        <h3>Отдел {{ dept }}</h3>
+        {% if products %}
+            <ul>
+            {% for product in products %}
+                <li>{{ product.name }} — {{ product.price }} баллов</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>В этом отделе пока нет товаров.</p>
+        {% endif %}
+    {% endfor %}
+
+    <a href="{{ url_for('index') }}">На главную</a>
+</body>
+</html>
